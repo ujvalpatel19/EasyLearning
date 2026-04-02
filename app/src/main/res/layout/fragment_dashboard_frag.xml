@@ -1,0 +1,615 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1E1E1E"
+    android:padding="20dp"
+    tools:context=".Dashboard_frag">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RelativeLayout
+                android:id="@+id/solutionbars"
+                android:layout_width="160dp"
+                android:layout_height="160dp"
+                android:layout_marginTop="70dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/submissionChart">
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/outerprogress"
+                    android:layout_width="150dp"
+                    android:layout_height="90dp"
+                    android:indeterminate="false"
+                    app:indicatorColor="#00BFA5"
+                    app:indicatorSize="150dp"
+                    app:trackColor="#4A4A4A"
+                    app:trackThickness="10dp" />
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/middleprogresss"
+                    android:layout_width="120dp"
+                    android:layout_height="70dp"
+                    android:layout_centerInParent="true"
+                    android:indeterminate="false"
+                    app:indicatorColor="#FFEB3B"
+                    app:indicatorSize="120dp"
+                    app:trackColor="#4A4A4A"
+                    app:trackThickness="10dp" />
+
+                <TextView
+                    android:id="@+id/totalcounttextbox"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:gravity="center"
+                    android:text="total\nsubmissions"
+                    android:textColor="#F89F1A"
+                    android:textSize="11sp" />
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/innerprogress"
+                    android:layout_width="90dp"
+                    android:layout_height="50dp"
+                    android:layout_centerInParent="true"
+                    android:indeterminate="false"
+                    app:indicatorColor="#D32F2F"
+                    app:indicatorSize="90dp"
+                    app:trackColor="#4A4A4A"
+                    app:trackThickness="10dp" />
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/topheader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="430dp"
+                android:gravity="center"
+                android:text="Total Submissions"
+                android:textColor="@color/myfav"
+                android:textSize="30sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/easybox"
+                android:layout_width="60dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="80dp"
+                android:background="#2A4340"
+                android:gravity="center"
+                android:text=""
+                android:textColor="#00BFA5"
+                android:textSize="12sp"
+                app:layout_constraintStart_toEndOf="@+id/solutionbars"
+                app:layout_constraintTop_toBottomOf="@+id/submissionChart" />
+
+            <TextView
+                android:id="@+id/mediumbox"
+                android:layout_width="60dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="16dp"
+                android:background="#50462D"
+                android:gravity="center"
+                android:text=""
+                android:textColor="#FFEB3B"
+                android:textSize="12sp"
+                app:layout_constraintStart_toEndOf="@+id/solutionbars"
+                app:layout_constraintTop_toBottomOf="@+id/easybox" />
+
+            <TextView
+                android:id="@+id/hardbox"
+                android:layout_width="60dp"
+                android:layout_height="30dp"
+                android:layout_marginTop="16dp"
+                android:background="#473332"
+                android:gravity="center"
+                android:text=""
+                android:textColor="#D32F2F"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="@id/mediumbox"
+                app:layout_constraintTop_toBottomOf="@+id/mediumbox" />
+
+                <LinearLayout
+                    android:id="@+id/submissionChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="10dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/solutionbars"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <TextView
+                        android:gravity="center"
+                        android:textSize="25sp"
+                        android:layout_marginTop="-5dp"
+                        android:textColor="@color/myfav"
+                        android:text="Monthly Submissions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:text="Jan"
+                            android:textColor="@color/myfav" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/january_progress"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:orientation="vertical"
+                            app:indicatorColor="@color/myfav"
+                            app:trackColor="#1E1E1E"
+                            app:trackStopIndicatorSize="0dp"
+                            app:trackThickness="20dp" />
+
+                        <TextView
+                            android:id="@+id/jannum"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:text="Jan"
+                            android:layout_marginStart="5dp"
+                            android:textColor="@color/teal_200" />
+
+                    </LinearLayout>
+
+                    <!-- February -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Feb"
+                            android:textColor="@color/myfav" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/february_progress"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:orientation="vertical"
+                            app:indicatorColor="@color/myfav"
+                            app:trackColor="#1E1E1E"
+                            app:trackStopIndicatorSize="0dp"
+                            app:trackThickness="20dp" />
+                        <TextView
+                            android:id="@+id/febnum"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:text="feb"
+                            android:layout_marginStart="5dp"
+                            android:textColor="@color/teal_200" />
+                    </LinearLayout>
+
+                    <!-- March -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Mar"
+                            android:textColor="@color/myfav" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/march_progress"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:orientation="vertical"
+                            app:indicatorColor="@color/myfav"
+                            app:trackColor="#1E1E1E"
+                            app:trackStopIndicatorSize="0dp"
+                            app:trackThickness="20dp" />
+
+                        <TextView
+                            android:id="@+id/marnum"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:text="mar"
+                            android:layout_marginStart="5dp"
+                            android:textColor="@color/teal_200" />
+                    </LinearLayout>
+
+                    <!-- April -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Apr"
+                            android:textColor="@color/myfav" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/april_progress"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:orientation="vertical"
+                            app:indicatorColor="@color/myfav"
+                            app:trackColor="#1E1E1E"
+                            app:trackStopIndicatorSize="0dp"
+                            app:trackThickness="20dp" />
+
+                        <TextView
+                            android:id="@+id/aprnum"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:text="apr"
+                            android:layout_marginStart="5dp"
+                            android:textColor="@color/teal_200" />
+                    </LinearLayout>
+
+                    <!-- May -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="May"
+                            android:textColor="@color/myfav" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/may_progress"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:orientation="vertical"
+                            app:indicatorColor="@color/myfav"
+                            app:trackColor="#1E1E1E"
+                            app:trackStopIndicatorSize="0dp"
+                            app:trackThickness="20dp" />
+                        <TextView
+                            android:id="@+id/maynum"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:text="may"
+                            android:layout_marginStart="5dp"
+                            android:textColor="@color/teal_200" />
+                    </LinearLayout>
+
+                    <!-- June -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Jun"
+                            android:textColor="@color/myfav" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/june_progress"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:orientation="vertical"
+                            app:indicatorColor="@color/myfav"
+                            app:trackColor="#1E1E1E"
+                            app:trackStopIndicatorSize="0dp"
+                            app:trackThickness="20dp" />
+                        <TextView
+                            android:id="@+id/junnum"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:text="jun"
+                            android:layout_marginStart="5dp"
+                            android:textColor="@color/teal_200" />
+                    </LinearLayout>
+
+                    <!-- July -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Jun"
+                            android:textColor="@color/myfav" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/july_progress"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:orientation="vertical"
+                            app:indicatorColor="@color/myfav"
+                            app:trackColor="#1E1E1E"
+                            app:trackStopIndicatorSize="0dp"
+                            app:trackThickness="20dp" />
+                        <TextView
+                            android:id="@+id/julnum"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:text="jul"
+                            android:layout_marginStart="5dp"
+                            android:textColor="@color/teal_200" />
+                    </LinearLayout>
+
+                    <!-- August -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Aug"
+                            android:textColor="@color/myfav" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/august_progress"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:orientation="vertical"
+                            app:indicatorColor="@color/myfav"
+                            app:trackColor="#1E1E1E"
+                            app:trackStopIndicatorSize="0dp"
+                            app:trackThickness="20dp" />
+                        <TextView
+                            android:id="@+id/augnum"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:text="aug"
+                            android:layout_marginStart="5dp"
+                            android:textColor="@color/teal_200" />
+                    </LinearLayout>
+
+                    <!-- September -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Sep"
+                            android:textColor="@color/myfav" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/september_progress"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:orientation="vertical"
+                            app:indicatorColor="@color/myfav"
+                            app:trackColor="#1E1E1E"
+                            app:trackStopIndicatorSize="0dp"
+                            app:trackThickness="20dp" />
+                        <TextView
+                            android:id="@+id/sepnum"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:text="sep"
+                            android:layout_marginStart="5dp"
+                            android:textColor="@color/teal_200" />
+                    </LinearLayout>
+
+                    <!-- October -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Oct"
+                            android:textColor="@color/myfav" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/october_progress"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:orientation="vertical"
+                            app:indicatorColor="@color/myfav"
+                            app:trackColor="#1E1E1E"
+                            app:trackStopIndicatorSize="0dp"
+                            app:trackThickness="20dp" />
+                        <TextView
+                            android:id="@+id/octnum"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:text="oct"
+                            android:layout_marginStart="5dp"
+                            android:textColor="@color/teal_200" />
+                    </LinearLayout>
+
+                    <!-- November -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Nov"
+                            android:textColor="@color/myfav" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/november_progress"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:orientation="vertical"
+                            app:indicatorColor="@color/myfav"
+                            app:trackColor="#1E1E1E"
+                            app:trackStopIndicatorSize="0dp"
+                            app:trackThickness="20dp" />
+                        <TextView
+                            android:id="@+id/novnum"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:text="nov"
+                            android:layout_marginStart="5dp"
+                            android:textColor="@color/teal_200" />
+                    </LinearLayout>
+
+                    <!-- December -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Dec"
+                            android:textColor="@color/myfav" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/december_progress"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:orientation="vertical"
+                            app:indicatorColor="@color/myfav"
+                            app:trackColor="#1E1E1E"
+                            app:trackStopIndicatorSize="0dp"
+                            app:trackThickness="20dp" />
+                        <TextView
+                            android:id="@+id/decnum"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:text="dec"
+                            android:layout_marginStart="5dp"
+                            android:textColor="@color/teal_200" />
+                    </LinearLayout>
+                </LinearLayout>
+
+            <TextView
+                android:id="@+id/totalusers"
+                android:layout_width="90dp"
+                android:layout_height="150dp"
+                android:layout_marginTop="10dp"
+                android:background="#20F89F1A"
+                android:gravity="center"
+                android:text="Total\nLearners:"
+                android:textColor="@color/myfav"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.43"
+                app:layout_constraintStart_toEndOf="@+id/mediumbox"
+                app:layout_constraintTop_toBottomOf="@+id/topheader" />
+
+            <TextView
+                android:id="@+id/txtonlineusers"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="50dp"
+                android:gravity="center"
+                android:text="All Users With Status"
+                android:textColor="@color/myfav"
+                android:textSize="25sp"
+                app:layout_constraintTop_toBottomOf="@+id/hardbox"
+                tools:layout_editor_absoluteX="10dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:orientation="vertical"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txtonlineusers"
+                android:layout_height="wrap_content">
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/user_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" />
+                <TextView
+                    android:textSize="25sp"
+                    android:padding="10dp"
+                    android:layout_margin="10dp"
+                    android:text="Highest submissions by users"
+                    android:layout_width="match_parent"
+                    android:textColor="@color/myfav"
+                    android:gravity="center"
+                    android:layout_height="wrap_content"/>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/myListView"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginTop="10dp" />
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+    <FrameLayout
+        android:id="@+id/loadingOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:background="#66000000">
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="@android:style/Widget.DeviceDefault.Light.ProgressBar.Large"
+            android:layout_width="wrap_content"
+            android:indeterminateTint="@color/myfav"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

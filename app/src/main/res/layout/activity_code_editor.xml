@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:background="#1E1E1E"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".CodeEditor">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/problemtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Problem Title"
+                    android:textColor="@color/myfav"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:padding="4dp"
+                    android:layout_gravity="start"/>
+
+                <Spinner
+                    android:id="@+id/spinner_languages"
+                    android:layout_width="wrap_content"
+                    android:background="@drawable/roundcornerlist"
+                    android:popupBackground="@color/black"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="20dp"
+                    android:layout_gravity="center_horizontal"
+                    android:entries="@array/language_array" />
+
+                <LinearLayout
+                    android:id="@+id/code_editor_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="25dp">
+
+                    <!-- TextView for Line Numbers -->
+                    <TextView
+                        android:id="@+id/line_numbers"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="top"
+                        android:textSize="18sp"
+                        android:fontFamily="monospace"
+                        android:paddingRight="5dp"
+                        android:textColor="#6A6A6A"
+                        android:text="1\n2\n3\n4\n5" />
+
+                    <!-- EditText for Code Input -->
+                    <EditText
+                        android:id="@+id/code_input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:hint="Enter your code here"
+                        android:inputType="textMultiLine"
+                        android:gravity="top"
+                        android:textSize="18sp"
+                        android:minHeight="500dp"
+                        android:overScrollMode="ifContentScrolls"
+                        android:scrollbars="vertical"
+                        android:textColor="@color/white"
+                        android:textColorHint="@color/white"
+                        android:background="@android:color/transparent"
+                        android:paddingLeft="10dp" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btn_run"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="10dp"
+                    android:backgroundTint="@color/myfav"
+                    android:text="Run" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="5dp"
+                    android:background="#CCCCCC"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="20dp"/>
+
+                <TextView
+                    android:id="@+id/output_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="16dp"
+                    android:padding="10dp"
+                    android:text="Output will be shown here"
+                    android:textColor="@android:color/white" />
+
+            </LinearLayout>
+        </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

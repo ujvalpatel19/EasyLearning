@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:background="#1E1E1E"
+    android:layout_height="match_parent"
+    tools:context=".nav_submission">
+
+    <androidx.appcompat.widget.SearchView
+        android:id="@+id/submissionSearchView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:queryHint="Search Submissions..."
+        android:iconifiedByDefault="false"
+        android:layout_margin="16dp"
+        android:background="@drawable/roundcornerlist"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/submissionRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp"
+        android:layout_marginTop="70dp"
+        android:clipToPadding="false" />
+
+    <FrameLayout
+        android:id="@+id/loadingOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:background="#66000000">
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="@android:style/Widget.DeviceDefault.Light.ProgressBar.Large"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:indeterminateTint="@color/myfav"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+</FrameLayout>

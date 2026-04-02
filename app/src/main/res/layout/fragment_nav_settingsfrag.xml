@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#1E1E1E">
+
+    <ImageView
+        android:id="@+id/profile_image"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_gravity="center"
+        android:scaleType="centerCrop"
+        android:layout_marginTop="16dp"
+        android:padding="16dp"
+        android:background="@drawable/circle_shape"
+        android:clipToOutline="true"/>
+
+    <ImageView
+        android:layout_width="50dp"
+        android:layout_height="40dp"
+        android:layout_gravity="end|bottom"
+        android:layout_marginEnd="130dp"
+        android:layout_marginTop="-30dp"
+        android:src="@drawable/addicon"
+        android:contentDescription="Add" />
+
+
+    <TextView
+        android:id="@+id/setusername"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="16dp"
+        android:text="User name"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/white"/>
+
+    <!-- User Email -->
+    <TextView
+        android:id="@+id/setemail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="20dp"
+        android:text="user@example.com"
+        android:textSize="20sp"
+        android:textColor="@color/white"/>
+
+    <!-- Button to Change Password -->
+    <Button
+        android:id="@+id/changePasswordButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="#FF5722"
+        android:text="Change Password"
+        android:textColor="#FFFFFF" />
+
+    <!-- Confirmation Dialog Layout -->
+
+</LinearLayout>

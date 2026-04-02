@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:padding="10dp"
+    android:background="#1E1E1E"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".FeedbackFrag">
+
+        <TextView
+            android:id="@+id/tv_feedback_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="100dp"
+            android:text="Rate Us"
+            android:layout_gravity="center"
+            android:textColor="@color/myfav"
+            android:textSize="24sp"
+            android:textStyle="bold"/>
+
+        <!-- Rating Bar for stars -->
+        <RatingBar
+            android:id="@+id/ratingBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:numStars="5"
+            android:layout_gravity="center"
+            android:progressBackgroundTint="@color/cardview_dark_background"
+            android:progressTint="@color/myfav"
+            android:rating="0"
+            android:stepSize="1.0" />
+
+        <!-- Text for Rating -->
+        <TextView
+            android:id="@+id/tv_feedback_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_gravity="center"
+            android:text="How was your experience?"
+            android:textColor="@color/myfav"
+            android:textSize="16sp"/>
+
+        <!-- Review EditText -->
+        <EditText
+            android:id="@+id/et_feedback"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/roundcorners"
+            android:hint="Write your review here..."
+            android:padding="12dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/white" />
+
+        <Button
+            android:id="@+id/btn_submit_feedback"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="48dp"
+            android:backgroundTint="@color/myfav"
+            android:text="Submit"
+            android:layout_gravity="center"
+            android:textColor="@color/white" />
+
+        <Button
+            android:id="@+id/btn_update_feedback"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:backgroundTint="@color/myfav"
+            android:text="Save"
+            android:textColor="@color/white" />
+
+        <Button
+            android:id="@+id/btn_edit_feedback"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:backgroundTint="@color/myfav"
+            android:text="Edit"
+            android:textColor="@color/white" />
+
+        <Button
+            android:id="@+id/btn_delete_feedback"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/myfav"
+            android:text="Delete"
+            android:layout_gravity="center"
+            android:textColor="@color/white" />
+</LinearLayout>
